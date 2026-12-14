@@ -103,6 +103,9 @@
     fd
     tree
     cowsay
+    gcc
+    zsh
+    fish
   ];
 
   programs.nano = {
