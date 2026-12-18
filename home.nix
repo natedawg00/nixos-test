@@ -9,16 +9,15 @@
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
 
+        # ensure omz/p10k
         oh-my-zsh = {
             enable = true;
+            theme = "powerlevel10k";
             plugins = [
                 "git"
                 "sudo"
                 "docker"
-                "colored-man-pages"
-                "command-not-found"
             ];
-
         };
 
         initContent = ''
@@ -32,17 +31,6 @@
             rebuild = "sudo nixos-rebuild switch --flake ~/nixos#desktop";
             update = "nix flake update ~/nixos";
         };
-    };
-
-    # ensure p10k
-    programs.zsh.oh-my-zsh = {
-        enable = true;
-        theme = "powerlevel10k";
-        plugins = [
-            "git"
-            "sudo"
-            "docker"
-        ];
     };
 
     programs.git.enable = true;
