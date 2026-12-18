@@ -92,10 +92,20 @@
   # Install firefox.
   programs.firefox.enable = true;
 
+  # zsh
+  programs.zsh.enable = true;
+  users.defaultUserShell = pkgs.zsh;
+  # ensure login shell as well
+  users.users.natek = {
+    shell = pkgs.zsh;
+  };
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     git
+    curl
+
     vim
     btop
     fastfetch
@@ -104,8 +114,15 @@
     tree
     cowsay
     gcc
+
     zsh
-    fish
+    zsh-autosuggestions
+    zsh-completions
+    zsh-syntax-highlighting
+
+    eza
+    bat
+    fzf
   ];
 
   programs.nano = {
