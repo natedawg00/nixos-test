@@ -1,8 +1,11 @@
 { pkgs, ... }:
 
 {
-  # State version matching nixpkgs 26.11
+  # state version matching nixpkgs 26.11
   home.stateVersion = "26.11";
+
+  # declare p10k config
+  home.file.".p10k.zsh".source = ./p10k.zsh;
 
   # ZSH with completion enabled via programs.zsh (modern syntax)
   programs.zsh = {
@@ -18,7 +21,7 @@
       ];
     };
 
-    # Content to be added to ~/.zshrc
+    # content to be added to ~/.zshrc
     initContent = ''
         # p10k source
         source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
@@ -36,7 +39,7 @@
     '';
 	};
 
-  # Packages needed for the rice
+  # packages needed for the rice
   home.packages = with pkgs;
     [
       eza
@@ -64,7 +67,7 @@
       # oh-my-zsh-docker
     ];
 
-  # Session variables for Kitty editor
+  # session variables for Kitty editor
   home.sessionVariables = {
     EDITOR = "nano";
     TERMINAL = "kitty";
