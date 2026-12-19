@@ -8,7 +8,10 @@
   home.file.".p10k.zsh".source = ./.p10k.zsh;
 
   # declare fastfetch config
-  xdg.configFile."fastfetch/preset-10-aperture.jsonc".source = ./preset-10-aperture.jsonc;
+  xdg.configFile."fastfetch" = {
+    source = ./fastfetch;
+    recursive = true;
+  };
 
   # ZSH with completion enabled via programs.zsh (modern syntax)
   programs.zsh = {
