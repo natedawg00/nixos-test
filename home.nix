@@ -10,6 +10,7 @@
     enableCompletion = true;  # explicit: modern home-manager option for ZSH completion
     
     oh-my-zsh = {
+      enable = true;
       plugins = [
         "git"
         "sudo"
@@ -46,11 +47,16 @@
       jq
       tree
 
+      # idk mister pi said this was good rice
+      zoxide
+      kitty
+
       zsh-powerlevel10k
       meslo-lgs-nf
 
-      # omz package (required for omz theme to work)
-      oh-my-zsh
+      ### omz package (required for omz theme to work)
+      ## nvm
+      # oh-my-zsh
 
       ## why in the hell are these here
       # oh-my-zsh-git

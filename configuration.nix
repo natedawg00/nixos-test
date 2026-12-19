@@ -83,9 +83,12 @@
     isNormalUser = true;
     description = "nathaniel";
     extraGroups = [ "networkmanager" "wheel" ];
+
+    # ensure login shell as well
+    shell = pkgs.zsh;
+
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
     ];
   };
 
@@ -95,10 +98,6 @@
   # zsh
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
-  # ensure login shell as well
-  users.users.natek = {
-    shell = pkgs.zsh;
-  };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -108,21 +107,22 @@
 
     vim
     btop
-    fastfetch
-    ripgrep
-    fd
-    tree
     cowsay
     gcc
+    fzf
 
     zsh
     zsh-autosuggestions
     zsh-completions
     zsh-syntax-highlighting
 
-    eza
-    bat
-    fzf
+    ## duplicate pkgs already listed in home.nix (home.packages).
+    # eza
+    # bat
+    # fastfetch
+    # ripgrep
+    # fd
+    # tree
   ];
 
   programs.nano = {
