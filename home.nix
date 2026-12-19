@@ -9,17 +9,28 @@
     enable = true;
     enableCompletion = true;  # explicit: modern home-manager option for ZSH completion
     
+    oh-my-zsh = {
+      plugins = [
+        "git"
+        "sudo"
+        "docker"
+      ];
+    };
+
     # Content to be added to ~/.zshrc
     initContent = ''
-        # Zoxide (fast path to directories)
+        # p10k source
+        source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+
+        # zoxide (fast path to directories)
         eval "$(zoxide init zsh)"
         
-        # Oh-My-Zsh setup: source omz path, then powerlevel10k theme
-        export OMZ_THEME="powerlevel10k"
-        
-        # Custom aliases for .zshrc
-        alias ll="eza -lah --icons --group-directories-first"
-        alias ls="eza --icons --group-directories-first"  
+        # custom aliases for .zshrc
+        alias ls="eza -a --color=always --icons=always --group-directories-first"
+        alias la="eza -la --color=always --icons=always --group-directories-first"
+        alias ll="eza -laimM --color=always --icons=always --group-directories-first"
+        alias lt="eza -aT --color=always --icons=always --group-directories-first"
+        alias l.="eza -a | grep -e '^\.'"
         alias cat="bat"
     '';
 	};
@@ -38,11 +49,13 @@
       zsh-powerlevel10k
       meslo-lgs-nf
 
-      # Oh-my-zsh package (required for omz theme to work)
+      # omz package (required for omz theme to work)
       oh-my-zsh
-      oh-my-zsh-git
-      oh-my-zsh-sudo
-      oh-my-zsh-docker
+
+      ## why in the hell are these here
+      # oh-my-zsh-git
+      # oh-my-zsh-sudo
+      # oh-my-zsh-docker
     ];
 
   # Session variables for Kitty editor
