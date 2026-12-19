@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kitty with ZSH
+Categories=TerminalEmulator;
+Exec=bash -c "source ${pkgs.zsh}/share/zsh/site-zshrc 2>/dev/null && exec $SHELL" &
+Terminal=true
+StartupNotify=false

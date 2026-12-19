@@ -1,89 +1,38 @@
 { pkgs, lib, ... }:
 
 {
-  # state version matching nixpkgs 26.11
   home.stateVersion = "26.11";
 
-  # declare p10k config
+  # P10K config file (custom prompt)
   home.file.".p10k.zsh".source = ./.p10k.zsh;
 
-  # declare fastfetch config
-  xdg.configFile."fastfetch" = {
-    source = ./fastfetch;
-    recursive = true;
-  };
+  # ZSH with powerlevel10k theme via programs.zsh.initContent
+  programs.zsh.initContent = ''
+    # Powerlevel10k instant prompt - early in the file
+    if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+      source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+    fi
 
-  # ZSH with completion enabled via programs.zsh (modern syntax)
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;  # explicit: modern home-manager option for ZSH completion
-    
-    oh-my-zsh = {
-      enable = true;
-      plugins = [
-        "git"
-        "sudo"
-        "docker"
-      ];
-    };
+    # Load custom .p10k.zsh config if it exists
+    [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-    # content to be added to ~/.zshrc
-    initContent = lib.mkMerge [
-      (lib.mkBefore ''
-        if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
-          fastfetch -c ~/.config/fastfetch/preset-10-aperture.jsonc
-        fi
+    # Custom aliases (should be after p10k loads)
+    alias ls="eza -a --color=always --icons=always --group-directories-first"
+    alias la="eza -la --color=always --icons=always --group-directories-first"
+    alias ll="eza -laimM --color=always --icons=always --group-directories-first"
+    alias lt="eza -aT --color=always --icons=always --group-directories-first"
+    alias l.="eza -a | grep -e '^.'"
+    alias cat="bat"
+  '';
 
-        if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
-          source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
-        fi
-      '')
+  # Packages for the rice setup
+  home.packages = with pkgs; [
+    eza bat fastfetch ripgrep fd jq tree zoxide kitty
+    zsh-powerlevel10k meslo-lgs-nf
+    oh-my-zsh oh-my-zsh-git oh-my-zsh-sudo oh-my-zsh-docker
+  ];
 
-      (lib.mkAfter ''
-        source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-        [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-        eval "$(zoxide init zsh)"
-
-        alias ls="eza -a --color=always --icons=always --group-directories-first"
-        alias la="eza -la --color=always --icons=always --group-directories-first"
-        alias ll="eza -laimM --color=always --icons=always --group-directories-first"
-        alias lt="eza -aT --color=always --icons=always --group-directories-first"
-        alias l.="eza -a | grep -e '^\.'"
-        alias cat="bat"
-      '')
-    ];
-  };
-
-  # packages needed for the rice
-  home.packages = with pkgs;
-    [
-      eza
-      bat
-      fastfetch
-      ripgrep
-      fd
-      jq
-      tree
-
-      # idk mister pi said this was good rice
-      zoxide
-      kitty
-
-      zsh-powerlevel10k
-      meslo-lgs-nf
-
-      ### omz package (required for omz theme to work)
-      ## nvm
-      # oh-my-zsh
-
-      ## why in the hell are these here
-      # oh-my-zsh-git
-      # oh-my-zsh-sudo
-      # oh-my-zsh-docker
-    ];
-
-  # session variables for Kitty editor
+  # Terminal and editor settings
   home.sessionVariables = {
     EDITOR = "nano";
     TERMINAL = "kitty";
