@@ -22,6 +22,7 @@
         alias ls="eza --icons --group-directories-first"  
         alias cat="bat"
     '';
+	};
 
   # Packages needed for the rice
   home.packages = with pkgs;
