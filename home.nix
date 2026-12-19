@@ -22,7 +22,16 @@
     };
 
     # content to be added to ~/.zshrc
-    initContent = ''
+    initContent = lib.mkMerge [
+      # make sure p10k instant prompt is loaded first
+      (lib.mkBefore ''
+        if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"]]
+          source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
+        fi
+      '')
+
+      # NOW we load the p10k cfg
+      ''
         # p10k source
         source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
 
@@ -36,8 +45,9 @@
         alias lt="eza -aT --color=always --icons=always --group-directories-first"
         alias l.="eza -a | grep -e '^\.'"
         alias cat="bat"
-    '';
-	};
+      ''
+    ];
+  };
 
   # packages needed for the rice
   home.packages = with pkgs;
