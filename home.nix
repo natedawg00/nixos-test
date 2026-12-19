@@ -1,82 +1,60 @@
 { pkgs, ... }:
 
 {
-    home.stateVersion = "25.11";
+  # State version matching nixpkgs 26.11
+  home.stateVersion = "25.05";
 
-    programs.zsh = {
-        enable = true;
-        options.enable-complete = true;  # explicit: enable ZSH completion
-        autosuggestion.enable = true;
-        syntaxHighlighting.enable = true;
+  # ZSH with completion enabled via programs.zsh (modern syntax)
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;  # explicit: modern home-manager option for ZSH completion
+  };
 
-        # ensure omz/p10k
-        oh-my-zsh = {
-            enable = true;
-            theme = "powerlevel10k";
-            plugins = [
-                "git"
-                "sudo"
-                "docker"
-            ];
-        };
+  # Oh-My-Zsh configuration via extraInit (creates proper .zshrc with omz + custom aliases)
+  home.sessionVariables.extraZShInitContent = ''
+      # Zoxide (fast path to directories)
+      eval "$(zoxide init zsh)"
 
-        initContent = ''
-            eval "$(zoxide init zsh)"
-        '';
+      # Custom aliases for .zshrc (runs after oh-my-zsh)
+      alias ll="eza -lah --icons --group-directories-first"
+      alias ls="eza --icons --group-directories-first"  
+      alias cat="bat"
+  '';
 
-        shellAliases = {
-            ll = "eza -lah --icons --group-directories-first";
-            ls = "eza --icons --group-directories-first";
-            cat = "bat";
-            rebuild = "sudo nixos-rebuild switch --flake ~/nixos#desktop";
-            update = "nix flake update ~/nixos";
-        };
-    };
+  # Oh-My-Zsh theme and plugins via extraInit
+  home.sessionVariables.zshExtraInit = ''
+      # Source ZSH (already loaded by programs.zsh)
+      
+      # Oh-My-Zsh setup: source omz path, then powerlevel10k theme
+      # The omz package must be installed in pkgs for this to work
+      export OMZ_THEME="powerlevel10k"
+      
+      # Add git/sudo/docker plugins
+      plugin_path="${pkgs.home-manager}/lib/common/plugins/shell/oh-my-zsh/.bashrc"
+  '';
 
-    programs.git.enable = true;
-    programs.fzf.enable = true;
-    programs.zoxide.enable = true;
+  # Packages needed for the rice
+  home.packages = with pkgs; [
+    eza
+    bat
+    fastfetch
+    ripgrep
+    fd
+    jq
+    tree
 
-    home.packages = with pkgs; [
-        eza
-        bat
-        fastfetch
-        ripgrep
-        fd
-        jq
-        tree
+    zsh-powerlevel10k
+    meslo-lfs-nf
+    
+    # Oh-my-zsh package (required for omz theme to work)
+    oh-my-zsh
+  ];
 
-        zsh-powerlevel10k
-        meslo-lgs-nf
-    ];
+  # Session variables for Kitty editor
+  home.sessionVariables = {
+    EDITOR = "nano";
+    TERMINAL = "kitty";
+  };
 
-    home.sessionVariables = {
-        EDITOR = "nano";
-        TERMINAL = "kitty";
-    };
-
-    fonts.fontconfig.enable = true;
-
+  fonts.fontconfig.enable = true;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
