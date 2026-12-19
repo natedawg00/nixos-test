@@ -25,7 +25,7 @@
           home-manager.users.natek = import ./home.nix;
         }
 
-        { lib, pkgs ... }: {
+        { lib, pkgs, ... }: {
           systemd.user.services.kitty-zsh-login = {
             enabled = true;
             description = "Launch Kitty with ZSH rice";
