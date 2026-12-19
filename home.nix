@@ -2,7 +2,7 @@
 
 {
   # State version matching nixpkgs 26.11
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.11";
 
   # ZSH with completion enabled via programs.zsh (modern syntax)
   programs.zsh = {
