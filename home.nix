@@ -29,9 +29,7 @@
 
     # content to be added to ~/.zshrc
     initContent = lib.mkMerge [
-      # make sure p10k instant prompt is loaded first
       (lib.mkBefore ''
-        # fastfetch on interactive terminal startup (MUST be above p10k instant prompt)
         if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
           fastfetch -c ~/.config/fastfetch/preset-10-aperture.jsonc
         fi
@@ -41,22 +39,19 @@
         fi
       '')
 
-      # NOW we load the p10k cfg
-      ''
-        # p10k source
+      (lib.mkAfter ''
         source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+        [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-        # zoxide (fast path to directories)
         eval "$(zoxide init zsh)"
-        
-        # custom aliases for .zshrc
+
         alias ls="eza -a --color=always --icons=always --group-directories-first"
         alias la="eza -la --color=always --icons=always --group-directories-first"
         alias ll="eza -laimM --color=always --icons=always --group-directories-first"
         alias lt="eza -aT --color=always --icons=always --group-directories-first"
         alias l.="eza -a | grep -e '^\.'"
         alias cat="bat"
-      ''
+      '')
     ];
   };
 
