@@ -44,7 +44,7 @@
     tree
 
     zsh-powerlevel10k
-    meslo-lfs-nf
+    meslo-lgs-nf
     
     # Oh-my-zsh package (required for omz theme to work)
     oh-my-zsh
