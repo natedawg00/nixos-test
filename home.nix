@@ -8,28 +8,20 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;  # explicit: modern home-manager option for ZSH completion
-
-    # Create .zshrc with omz theme + plugins + aliases
-    extraInit = ''
+    
+    # Content to be added to ~/.zshrc
+    initContent = ''
         # Zoxide (fast path to directories)
         eval "$(zoxide init zsh)"
-
+        
         # Oh-My-Zsh setup: source omz path, then powerlevel10k theme
-        # The omz package must be installed in pkgs for this to work
         export OMZ_THEME="powerlevel10k"
-
-        # Enable git/sudo/docker plugins
-        plugin_path="$ZSH/oh-my-zsh/custom/plugins"
+        
+        # Custom aliases for .zshrc
+        alias ll="eza -lah --icons --group-directories-first"
+        alias ls="eza --icons --group-directories-first"  
+        alias cat="bat"
     '';
-  };
-
-  # ZSH aliases in .zshrc (runs after omz module)
-  home.sessionVariables.extraZShInitContent = ''
-      # Custom aliases for .zshrc
-      alias ll="eza -lah --icons --group-directories-first"
-      alias ls="eza --icons --group-directories-first"  
-      alias cat="bat"
-  '';
 
   # Packages needed for the rice
   home.packages = with pkgs;
