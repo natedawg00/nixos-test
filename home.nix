@@ -5,7 +5,7 @@
 
     programs.zsh = {
         enable = true;
-        enableComplete = true;
+        options.enable-complete = true;  # explicit: enable ZSH completion
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
 
