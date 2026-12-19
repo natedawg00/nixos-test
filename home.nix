@@ -6,24 +6,16 @@
   # P10K config file (custom prompt)
   home.file.".p10k.zsh".source = ./.p10k.zsh;
 
-  # ZSH with powerlevel10k theme via programs.zsh.initContent
+  # ZSH setup - Kitty handles sourcing via kittycmd.cfg
   programs.zsh.initContent = ''
-    # Powerlevel10k instant prompt - early in the file
-    if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-      source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-    fi
-
-    # Load custom .p10k.zsh config if it exists
+    source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
     [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-    # Custom aliases (should be after p10k loads)
-    alias ls="eza -a --color=always --icons=always --group-directories-first"
-    alias la="eza -la --color=always --icons=always --group-directories-first"
-    alias ll="eza -laimM --color=always --icons=always --group-directories-first"
-    alias lt="eza -aT --color=always --icons=always --group-directories-first"
-    alias l.="eza -a | grep -e '^.'"
-    alias cat="bat"
   '';
+
+  # Configure Kitty to launch with ZSH
+  home.file.".config/kitty/kittycmd.cfg" = {
+    source = ./configs/kittycmd.cfg;
+  };
 
   # Packages for the rice setup
   home.packages = with pkgs; [
