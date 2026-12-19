@@ -5,7 +5,7 @@
   home.stateVersion = "26.11";
 
   # declare p10k config
-  home.file.".p10k.zsh".source = ./p10k.zsh;
+  home.file.".p10k.zsh".source = ./.p10k.zsh;
 
   # ZSH with completion enabled via programs.zsh (modern syntax)
   programs.zsh = {
