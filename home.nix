@@ -25,6 +25,11 @@
     initContent = lib.mkMerge [
       # make sure p10k instant prompt is loaded first
       (lib.mkBefore ''
+        # fastfetch on interactive terminal startup (MUST be above p10k instant prompt)
+        if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
+          fastfetch -c ~/.config/fastfetch/preset-10-aperture.jsonc
+        fi
+
         if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
           source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
         fi
